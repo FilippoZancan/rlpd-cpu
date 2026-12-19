@@ -1,0 +1,10 @@
+# CPU-only. Tested with Python 3.13, jax 0.12, optax 0.2.9, gymnasium 1.4, mujoco 4.2, minari 0.6.
+# Any Python >= 3.10 should work.
+jax[cpu]>=0.4.30
+optax>=0.2
+numpy>=1.24
+gymnasium[mujoco]>=1.0
+minari[hf]>=0.5.2
+pandas>=2.0
+matplotlib>=3.7
+pytest
