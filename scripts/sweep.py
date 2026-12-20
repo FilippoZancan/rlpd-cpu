@@ -15,6 +15,7 @@ Examples:
     python scripts/sweep.py                                        # only print the commands
 """
 import argparse
+import json
 import os
 import subprocess
 import sys
@@ -63,6 +64,19 @@ def build_runs(args):
     return runs
 
 
+def is_done(run_dir, args):
+    """Finished, and with the same settings (so smoke-test runs don't count as full runs)."""
+    if not os.path.exists(os.path.join(run_dir, "final.json")):
+        return False
+    try:
+        with open(os.path.join(run_dir, "config.json")) as f:
+            cfg = json.load(f)
+    except (OSError, ValueError):
+        return False
+    return (cfg.get("max_steps") == args.max_steps and cfg.get("utd") == args.utd
+            and cfg.get("num_qs") == args.num_qs)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--preset", default="default", choices=list(PRESETS))
@@ -92,8 +106,7 @@ def main():
         args.qualities = ["random" if q == "simple" else q for q in args.qualities]
 
     runs = build_runs(args)
-    todo = [(n, a) for n, a in runs
-            if not os.path.exists(os.path.join(args.results_dir, n, "final.json"))]
+    todo = [(n, a) for n, a in runs if not is_done(os.path.join(args.results_dir, n), args)]
     print(f"{len(runs)} runs in the grid, {len(runs) - len(todo)} already done, {len(todo)} to go.")
 
     if args.launch == "print":
