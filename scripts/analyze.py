@@ -331,7 +331,7 @@ def main():
         "compare configurations with each other. With 3 seeds, treat differences smaller than about "
         "two standard errors as noise.",
     ]
-    with open(os.path.join(out, "summary.md"), "w") as f:
+    with open(os.path.join(out, "summary.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(md) + "\n")
     print(f"Wrote {out}/summary.md, scaling.png, learning_curves.png and CSVs.")
 

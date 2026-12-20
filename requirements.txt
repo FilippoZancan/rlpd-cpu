@@ -4,7 +4,7 @@ jax[cpu]>=0.4.30
 optax>=0.2
 numpy>=1.24
 gymnasium[mujoco]>=1.0
-minari[hf]>=0.5.2
+minari[hf,hdf5]>=0.5.2   # hdf5 = h5py, which reads the downloaded datasets
 pandas>=2.0
 matplotlib>=3.7
 pytest
