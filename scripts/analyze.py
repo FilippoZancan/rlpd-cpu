@@ -163,36 +163,91 @@ def _style(ax):
     ax.set_axisbelow(True)
 
 
-def plot_scaling(by_cfg, base_auc, kind, path):
+def _spread_labels(ys, min_gap):
+    """Nudge label positions apart so end-of-line labels don't overlap."""
+    order = np.argsort(ys)
+    out = np.array(ys, dtype=float)
+    for a, b in zip(order[:-1], order[1:]):
+        if out[b] - out[a] < min_gap:
+            out[b] = out[a] + min_gap
+    return out
+
+
+def plot_scaling(by_cfg, base_auc, kind, path, eval_steps=None, eval_episodes=None):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    fig, axes = plt.subplots(1, 2, figsize=(11, 4.2))
-    for ax, (col, title) in zip(axes, [("auc", "Average score over the run (AUC)"),
-                                       ("final", "Final score (last 3 evaluations)")]):
+    unit = "normalized score" if kind == "normalized" else "return"
+    if eval_steps is not None and len(eval_steps) >= 3:
+        last3 = ", ".join(fmt_n(x) for x in eval_steps[-3:])
+        auc_sub = (f"score averaged over all {len(eval_steps)} evaluations, "
+                   f"from step 0 to {fmt_n(eval_steps[-1])}")
+        final_sub = f"mean score of the evaluations at steps {last3}"
+    else:
+        auc_sub, final_sub = "score averaged over the whole run", "mean of the last 3 evaluations"
+    panels = [("auc", "Learning speed (AUC)", auc_sub),
+              ("final", "Final performance", final_sub)]
+
+    sizes = sorted(n for n in by_cfg["n_offline"].unique() if n > 0)
+    tiers = tiers_in(by_cfg)
+    seeds = int(by_cfg["seeds"].max()) if "seeds" in by_cfg else None
+
+    fig, axes = plt.subplots(1, 2, figsize=(13, 5.2))
+    for ax, (col, title, sub) in zip(axes, panels):
         _style(ax)
         base = by_cfg[by_cfg["quality"] == "none"]
+        ends = []
         if len(base):
             b = float(base[f"{col}_mean"].iloc[0])
-            ax.axhline(b, color=BASELINE_COLOR, linestyle="--", linewidth=1.5)
-            ax.text(0.01, b, " no offline data", transform=ax.get_yaxis_transform(),
-                    va="bottom", ha="left", color=TEXT2, fontsize=9)
-        for i, q in enumerate(tiers_in(by_cfg)):
+            e = float(base[f"{col}_se"].fillna(0).iloc[0])
+            # Stop the baseline at the last size so it doesn't run through the labels.
+            xs = [sizes[0] / 1.6, sizes[-1] * 1.08] if sizes else [0.5, 2]
+            ax.fill_between(xs, b - e, b + e, color=BASELINE_COLOR, alpha=0.15, linewidth=0)
+            ax.plot(xs, [b, b], color=BASELINE_COLOR, linestyle="--", linewidth=1.8)
+            ends.append(("no offline data", b, BASELINE_COLOR))
+        for i, q in enumerate(tiers):
             d = by_cfg[by_cfg["quality"] == q].sort_values("n_offline")
             c = TIER_COLORS[i % len(TIER_COLORS)]
-            ax.errorbar(d["n_offline"], d[f"{col}_mean"], yerr=d[f"{col}_se"].fillna(0), color=c,
-                        linewidth=2, marker="o", markersize=7, markeredgecolor="white",
-                        markeredgewidth=1.5, capsize=0, label=q)
-            ax.annotate(q, (d["n_offline"].iloc[-1], d[f"{col}_mean"].iloc[-1]),
-                        xytext=(6, 0), textcoords="offset points", va="center", color=TEXT, fontsize=9)
+            x, m, e = d["n_offline"].to_numpy(), d[f"{col}_mean"].to_numpy(), d[f"{col}_se"].fillna(0).to_numpy()
+            ax.fill_between(x, m - e, m + e, color=c, alpha=0.15, linewidth=0)
+            ax.plot(x, m, color=c, linewidth=2.5, marker="o", markersize=8,
+                    markeredgecolor="white", markeredgewidth=1.5)
+            ends.append((q, m[-1], c))
+
+        # Direct labels just right of the largest size, with the value; nudged apart.
+        if not sizes:
+            ends = []
+        lo, hi = ax.get_ylim()
+        ys = _spread_labels([y for _, y, _ in ends], 0.055 * (hi - lo)) if ends else []
+        x_lab = sizes[-1] * 1.35 if sizes else 1
+        for (name, y, c), y_lab in zip(ends, ys):
+            is_base = name == "no offline data"
+            ax.plot([sizes[-1] * 1.08, x_lab * 0.96], [y, y_lab], color=c, linewidth=1)
+            ax.text(x_lab, y_lab, f"{name}  {y:.0f}", va="center", ha="left", fontsize=10,
+                    color=TEXT2 if is_base else TEXT, fontweight="normal" if is_base else "bold")
+
         ax.set_xscale("log")
-        ax.set_xlabel("offline transitions used (log scale)", color=TEXT2)
-        ax.set_ylabel("normalized score" if kind == "normalized" else "return", color=TEXT2)
-        ax.set_title(title, color=TEXT, fontsize=11, loc="left")
-    axes[0].legend(frameon=False, fontsize=9, labelcolor=TEXT)
-    fig.text(0.01, 0.01, "Mean over seeds; bars are ±1 standard error.", color=TEXT2, fontsize=8)
-    fig.tight_layout(rect=(0, 0.03, 0.97, 1))
+        if sizes:
+            ax.set_xticks(sizes)
+            ax.set_xticklabels([fmt_n(n) for n in sizes])
+            ax.minorticks_off()
+            ax.set_xlim(sizes[0] / 1.6, sizes[-1] * 5)
+        ax.set_xlabel("offline transitions added to training (log scale)", color=TEXT2, fontsize=10)
+        ax.set_ylabel(unit, color=TEXT2, fontsize=10)
+        ax.set_title(f"{title}\n", color=TEXT, fontsize=13, loc="left", fontweight="bold")
+        ax.text(0, 1.02, sub, transform=ax.transAxes, color=TEXT2, fontsize=9.5, va="bottom")
+        for spine in ("left", "bottom"):
+            ax.spines[spine].set_color("#bdbdbd")
+
+    note = (f"Mean over {seeds} seeds; shaded bands are ±1 standard error. " if seeds else
+            "Shaded bands are ±1 standard error. ")
+    if eval_episodes:
+        note += f"Each evaluation = mean return of {eval_episodes} episodes with the deterministic policy. "
+    if kind == "normalized":
+        note += "Normalized score: 0 = random policy, 100 = D4RL expert."
+    fig.text(0.01, 0.01, note, color=TEXT2, fontsize=8.5)
+    fig.tight_layout(rect=(0, 0.04, 1, 1), w_pad=3)
     fig.savefig(path, dpi=150)
     plt.close(fig)
 
@@ -289,7 +344,10 @@ def main():
     marg.to_csv(os.path.join(out, "marginal_value.csv"), index=False)
     exch.to_csv(os.path.join(out, "exchange_rates.csv"), index=False)
     steps.to_csv(os.path.join(out, "steps_to_threshold.csv"), index=False)
-    plot_scaling(by_cfg, base_auc, kind, os.path.join(out, "scaling.png"))
+    any_curve = next(iter(curves.values()))[0]
+    cfg0 = json.load(open(os.path.join(args.results_dir, runs["run"].iloc[0], "config.json")))
+    plot_scaling(by_cfg, base_auc, kind, os.path.join(out, "scaling.png"),
+                 eval_steps=any_curve, eval_episodes=cfg0.get("eval_episodes"))
     plot_curves(runs, curves, kind, os.path.join(out, "learning_curves.png"))
 
     unit = "D4RL-normalized score (0 = random, 100 = expert)" if kind == "normalized" else "raw return"
