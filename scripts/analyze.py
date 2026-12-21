@@ -205,25 +205,29 @@ def plot_scaling(by_cfg, base_auc, kind, path, eval_steps=None, eval_episodes=No
             xs = [sizes[0] / 1.6, sizes[-1] * 1.08] if sizes else [0.5, 2]
             ax.fill_between(xs, b - e, b + e, color=BASELINE_COLOR, alpha=0.15, linewidth=0)
             ax.plot(xs, [b, b], color=BASELINE_COLOR, linestyle="--", linewidth=1.8)
-            ends.append(("no offline data", b, BASELINE_COLOR))
+            ends.append(("no offline data", b, BASELINE_COLOR, sizes[-1] if sizes else 1))
         for i, q in enumerate(tiers):
             d = by_cfg[by_cfg["quality"] == q].sort_values("n_offline")
             c = TIER_COLORS[i % len(TIER_COLORS)]
             x, m, e = d["n_offline"].to_numpy(), d[f"{col}_mean"].to_numpy(), d[f"{col}_se"].fillna(0).to_numpy()
-            ax.fill_between(x, m - e, m + e, color=c, alpha=0.15, linewidth=0)
+            if len(x) > 1:
+                ax.fill_between(x, m - e, m + e, color=c, alpha=0.15, linewidth=0)
+            else:  # a single size (e.g. a mixed dataset): show its spread as a bar
+                ax.errorbar(x, m, yerr=e, color=c, alpha=0.5, linewidth=6, capsize=0)
             ax.plot(x, m, color=c, linewidth=2.5, marker="o", markersize=8,
                     markeredgecolor="white", markeredgewidth=1.5)
-            ends.append((q, m[-1], c))
+            ends.append((q, m[-1], c, x[-1]))
 
         # Direct labels just right of the largest size, with the value; nudged apart.
         if not sizes:
             ends = []
         lo, hi = ax.get_ylim()
-        ys = _spread_labels([y for _, y, _ in ends], 0.055 * (hi - lo)) if ends else []
+        ys = _spread_labels([e[1] for e in ends], 0.055 * (hi - lo)) if ends else []
         x_lab = sizes[-1] * 1.35 if sizes else 1
-        for (name, y, c), y_lab in zip(ends, ys):
+        for (name, y, c, x_end), y_lab in zip(ends, ys):
             is_base = name == "no offline data"
-            ax.plot([sizes[-1] * 1.08, x_lab * 0.96], [y, y_lab], color=c, linewidth=1)
+            ax.plot([x_end * 1.08, x_lab * 0.96], [y, y_lab], color=c, linewidth=1,
+                    linestyle=":" if x_end < sizes[-1] else "-")
             ax.text(x_lab, y_lab, f"{name}  {y:.0f}", va="center", ha="left", fontsize=10,
                     color=TEXT2 if is_base else TEXT, fontweight="normal" if is_base else "bold")
 

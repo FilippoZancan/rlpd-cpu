@@ -121,3 +121,21 @@ def test_analyze_end_to_end(tmp_path):
     exch = pd.read_csv(out / "exchange_rates.csv")
     reached = exch.dropna(subset=["n_medium", "n_expert"])
     assert len(reached) and (reached["n_medium"] >= reached["n_expert"]).all()
+
+
+def test_mixed_tiers_split_equally(monkeypatch):
+    sizes = {"simple": 2000, "medium": 3000, "expert": 4000}
+
+    def fake_load(backend, env_name, quality, seed=0):
+        eps = fake_episodes(n_eps=sizes[quality] // 100)
+        for e in eps:
+            e["rewards"][:] = {"simple": 1, "medium": 2, "expert": 3}[quality]
+        return eps
+
+    monkeypatch.setattr(D, "load_episodes", fake_load)
+    trans, info = D.load_subset("minari", "halfcheetah", "simple+medium+expert", 1500, seed=0)
+    assert info["n_offline_actual"] == 1500
+    assert {v["tier"]: v["n"] for v in info["tiers"]} == {"simple": 500, "medium": 500, "expert": 500}
+    assert sorted(np.unique(trans["rewards"]).tolist()) == [1, 2, 3]
+    full, info = D.load_subset("minari", "halfcheetah", "simple+expert", None)
+    assert info["n_offline_actual"] == 6000

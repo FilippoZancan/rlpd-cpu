@@ -85,6 +85,9 @@ python scripts/sweep.py --utd 5 --num_qs 4             # closer to the paper, sl
 python scripts/sweep.py --hidden 128 128               # faster; unknown flags are passed to train.py
 python scripts/sweep.py --subset_mode episodes         # subsets of whole episodes instead of random transitions
 
+# a mix of tiers: n_offline is the total, split equally (here 100k simple + 100k medium + 100k expert)
+python scripts/sweep.py --qualities simple+medium+expert --sizes 300000 --launch local --results_dir results/full
+
 # a single run
 python scripts/train.py --quality expert --n_offline 10000 --seed 0 --max_steps 100000
 ```

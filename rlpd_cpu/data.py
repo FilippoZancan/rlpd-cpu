@@ -75,6 +75,8 @@ class GymnasiumAPI:
 
 
 def make_env(backend: str, env_name: str, quality: Optional[str] = None):
+    if quality and "+" in quality:  # every tier of a mix uses the same env
+        quality = tiers_of(quality)[0]
     if backend == "minari":
         import minari
         q = quality if quality not in (None, "none") else "medium"
@@ -216,7 +218,36 @@ def subsample(episodes: List[Episode], n: Optional[int], mode: str = "transition
     raise ValueError(f"unknown subset mode {mode}")
 
 
-def dataset_stats(transitions: Dict[str, np.ndarray], episodes: List[Episode]) -> Tuple[float, float]:
-    """(mean episode return of the full dataset, mean reward of the subset)."""
-    ep_returns = [float(e["rewards"].sum()) for e in episodes]
-    return float(np.mean(ep_returns)), float(transitions["rewards"].mean())
+def tiers_of(quality: str) -> List[str]:
+    """'simple+medium+expert' -> ['simple', 'medium', 'expert']."""
+    return [q for q in quality.split("+") if q]
+
+
+def load_subset(backend: str, env_name: str, quality: str, n: Optional[int],
+                mode: str = "transitions", seed: int = 0) -> Tuple[Dict[str, np.ndarray], dict]:
+    """Offline transitions for one tier, or a mix of tiers written 'a+b+c'.
+
+    For a mix, ``n`` is the total and is split equally between the tiers
+    (n=300000 with three tiers = 100k of each); n=None takes every tier in full.
+    Each tier's subset is nested across sizes, as in ``subsample``.
+    """
+    tiers = tiers_of(quality)
+    per_tier = None if n is None else n // len(tiers)
+    parts, info = [], {"tiers": []}
+    for i, q in enumerate(tiers):
+        episodes = load_episodes(backend, env_name, q, seed=seed)
+        take = per_tier if (per_tier is None or i < len(tiers) - 1) else n - per_tier * (len(tiers) - 1)
+        trans = subsample(episodes, take, mode, seed=seed)
+        parts.append(trans)
+        info["tiers"].append({"tier": q, "n": int(len(trans["rewards"])),
+                              "dataset_total": total_transitions(episodes),
+                              "dataset_mean_episode_return": float(np.mean([e["rewards"].sum() for e in episodes]))})
+        del episodes
+    out = {k: np.concatenate([p[k] for p in parts]) for k in parts[0]}
+    t = info["tiers"]
+    info["n_offline_actual"] = int(len(out["rewards"]))
+    info["dataset_total"] = int(sum(x["dataset_total"] for x in t))
+    # Weighted by how many transitions each tier contributes.
+    info["dataset_mean_episode_return"] = float(
+        sum(x["dataset_mean_episode_return"] * x["n"] for x in t) / max(1, info["n_offline_actual"]))
+    return out, info

@@ -41,7 +41,8 @@ def get_args(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--backend", default="minari", choices=["minari", "d4rl", "generated"])
     p.add_argument("--env", default="halfcheetah")
-    p.add_argument("--quality", default="medium", help="simple|random|medium|expert (d4rl: also medium-replay, medium-expert)")
+    p.add_argument("--quality", default="medium", help="simple|random|medium|expert (d4rl: also medium-replay, medium-expert), "
+                        "or a mix like simple+medium+expert (n_offline is then split equally)")
     p.add_argument("--n_offline", type=parse_size, default=None,
                    help="offline transitions to use: an integer, 0 for none (plain SAC), or 'full'")
     p.add_argument("--subset_mode", default="transitions", choices=["transitions", "episodes"])
@@ -92,14 +93,10 @@ def main(argv=None):
     # ----------------------------------------------------------- data/env
     offline, offline_info = None, {}
     if use_offline:
-        episodes = D.load_episodes(args.backend, args.env, args.quality, seed=data_seed)
-        trans = D.subsample(episodes, args.n_offline, args.subset_mode, seed=data_seed)
+        trans, offline_info = D.load_subset(args.backend, args.env, args.quality, args.n_offline,
+                                            args.subset_mode, seed=data_seed)
         offline = ReplayBuffer.from_transitions(trans)
-        ds_return, _ = D.dataset_stats(trans, episodes)
-        offline_info = {"n_offline_actual": int(offline.size),
-                        "dataset_total": D.total_transitions(episodes),
-                        "dataset_mean_episode_return": ds_return}
-        del episodes
+        del trans
     env = D.make_env(args.backend, args.env, args.quality)
     eval_env = D.make_env(args.backend, args.env, args.quality)
     obs_dim = int(np.prod(env.observation_space.shape))

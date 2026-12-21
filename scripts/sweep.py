@@ -103,7 +103,8 @@ def main():
     if args.backend == "generated":
         args.qualities = ["random"]
     elif args.backend == "d4rl":  # D4RL calls its weakest tier "random"
-        args.qualities = ["random" if q == "simple" else q for q in args.qualities]
+        args.qualities = ["+".join("random" if t == "simple" else t for t in D.tiers_of(q))
+                          for q in args.qualities]
 
     runs = build_runs(args)
     todo = [(n, a) for n, a in runs if not is_done(os.path.join(args.results_dir, n), args)]
@@ -116,7 +117,7 @@ def main():
 
     # Download each dataset once, before parallel runs race for it.
     if any("--n_offline" in a and a[a.index("--n_offline") + 1] != "0" for _, a in todo):
-        for q in args.qualities:
+        for q in dict.fromkeys(t for q in args.qualities for t in D.tiers_of(q)):
             print(f"Fetching dataset {args.backend}/{args.env}/{q} ...", flush=True)
             D.download(args.backend, args.env, q)
 
