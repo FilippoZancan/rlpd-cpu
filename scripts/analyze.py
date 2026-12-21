@@ -29,7 +29,10 @@ from rlpd_cpu.metrics import auc, data_needed, fit_log_linear, steps_to_threshol
 TIER_ORDER = ["random", "simple", "medium-replay", "medium", "medium-expert", "expert"]
 # Categorical slots 1-3 (validated colour-blind safe as a set), then 4-6.
 TIER_COLORS = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17"]
-SIZE_RAMP = ["#84b9f3", "#519ced", "#257de0", "#1b64be", "#0f4a96", "#0e3d7e"]  # light -> dark = few -> many
+# One distinct hue per data size (fixed order, so a size keeps its colour across panels),
+# plus a distinct marker shape per size so lines stay tellable apart in greyscale too.
+SIZE_COLORS = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
+SIZE_MARKERS = ["o", "s", "^", "D", "v", "P", "X", "*"]
 BASELINE_COLOR = "#8c8c8c"
 TEXT, TEXT2, GRID = "#191919", "#666666", "#e6e6e6"
 
@@ -202,6 +205,7 @@ def plot_curves(runs, curves, kind, path):
     tiers = tiers_in(runs) or ["none"]
     fig, axes = plt.subplots(1, len(tiers), figsize=(4.2 * len(tiers), 3.8), sharey=True, squeeze=False)
     base_runs = runs[runs["quality"] == "none"]["run"].tolist()
+    all_sizes = sorted(n for n in runs["n_offline"].unique() if n > 0)
 
     def mean_curve(names):
         arrs = [curves[r] for r in names]
@@ -215,12 +219,13 @@ def plot_curves(runs, curves, kind, path):
             s, m, e = mean_curve(base_runs)
             ax.plot(s, m, color=BASELINE_COLOR, linestyle="--", linewidth=2, label="0 (none)")
         sizes = sorted(runs.loc[runs["quality"] == q, "n_offline"].unique())
-        ramp = SIZE_RAMP[-len(sizes):] if len(sizes) <= len(SIZE_RAMP) else SIZE_RAMP
         for j, n in enumerate(sizes):
             s, m, e = mean_curve(runs[(runs["quality"] == q) & (runs["n_offline"] == n)]["run"])
-            c = ramp[min(j, len(ramp) - 1)]
+            k = all_sizes.index(n) % len(SIZE_COLORS)
+            c = SIZE_COLORS[k]
             ax.fill_between(s, m - e, m + e, color=c, alpha=0.15, linewidth=0)
-            ax.plot(s, m, color=c, linewidth=2, label=fmt_n(n))
+            ax.plot(s, m, color=c, linewidth=2, marker=SIZE_MARKERS[k], markersize=6,
+                    markeredgecolor="white", markeredgewidth=1, label=fmt_n(n))
         ax.set_title(f"{q} data", color=TEXT, fontsize=11, loc="left")
         ax.set_xlabel("online environment steps", color=TEXT2)
         ax.legend(title="offline transitions", frameon=False, fontsize=8, title_fontsize=8)
