@@ -242,7 +242,9 @@ def md_table(df, floatfmt=".1f"):
             v = r[c]
             if isinstance(v, (float, np.floating)):
                 cells.append("–" if not np.isfinite(v) else
-                             (fmt_n(v) if c.startswith("n_") or c in ("from_n", "to_n") else f"{v:{floatfmt}}"))
+                             (fmt_n(v) if c.startswith("n_") or c in ("from_n", "to_n")
+                              else f"{v:.3g}" if "_per_" in c and c.endswith("_transition")
+                              else f"{v:{floatfmt}}"))
             elif c in ("n_offline", "from_n", "to_n"):
                 cells.append(fmt_n(v))
             else:
