@@ -26,6 +26,9 @@ minari_halfcheetah_medium_nfull_s2,halfcheetah,medium,1000000,2,True,100000,44.6
 minari_halfcheetah_none_n0_s0,halfcheetah,none,0,0,True,100000,32.530175,50.85233333333333,,normalized
 minari_halfcheetah_none_n0_s1,halfcheetah,none,0,1,True,100000,36.33575,51.514,,normalized
 minari_halfcheetah_none_n0_s2,halfcheetah,none,0,2,True,100000,30.743075,44.189,,normalized
+minari_halfcheetah_simple+medium+expert_n300000_s0,halfcheetah,simple+medium+expert,300000,0,True,100000,35.850925,67.09833333333331,11752.962727864584,normalized
+minari_halfcheetah_simple+medium+expert_n300000_s1,halfcheetah,simple+medium+expert,300000,1,True,100000,39.5225,72.79200000000002,11752.962727864584,normalized
+minari_halfcheetah_simple+medium+expert_n300000_s2,halfcheetah,simple+medium+expert,300000,2,True,100000,35.395525,68.405,11752.962727864584,normalized
 minari_halfcheetah_simple_n100000_s0,halfcheetah,simple,100000,0,True,100000,50.58005,68.52066666666667,6926.754699462891,normalized
 minari_halfcheetah_simple_n100000_s1,halfcheetah,simple,100000,1,True,100000,51.1883,66.93066666666665,6926.754699462891,normalized
 minari_halfcheetah_simple_n100000_s2,halfcheetah,simple,100000,2,True,100000,52.02505,68.39066666666666,6926.754699462891,normalized

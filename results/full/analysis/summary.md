@@ -1,6 +1,6 @@
 # Offline data quantity vs quality: halfcheetah
 
-39 runs (39 finished). Scores are in D4RL-normalized score (0 = random, 100 = expert). **AUC** is the score averaged over the whole run, which rewards learning fast; **final** is the mean of the last 3 evaluations. ± is one standard error over seeds.
+42 runs (42 finished). Scores are in D4RL-normalized score (0 = random, 100 = expert). **AUC** is the score averaged over the whole run, which rewards learning fast; **final** is the mean of the last 3 evaluations. ± is one standard error over seeds.
 
 ![scaling](scaling.png)
 
@@ -21,6 +21,7 @@
 | simple | 10k | 3 | 47.91 | 1.50 | 65.12 | 0.15 | 14.71 | 1.47 |
 | simple | 100k | 3 | 51.26 | 0.42 | 67.95 | 0.51 | 18.06 | 0.18 |
 | simple | 1M | 3 | 51.65 | 0.26 | 67.58 | 0.52 | 18.45 | 0.02 |
+| simple+medium+expert | 300k | 3 | 36.92 | 1.31 | 69.43 | 1.72 | 3.72 | 0.01 |
 
 ## Q1: how much does each extra offline transition help?
 
@@ -31,6 +32,7 @@ Fit of AUC = a + b·log10(n). **b** is the gain from 10× more data; r² says ho
 | expert | -9.55 | 8.41 | 0.74 |
 | medium | -14.02 | 9.83 | 0.65 |
 | simple | 14.41 | 6.84 | 0.74 |
+| simple+medium+expert | – | – | – |
 
 Gain from each step up in size (per 1k transitions and per 10× more data):
 
@@ -48,17 +50,18 @@ Gain from each step up in size (per 1k transitions and per 10× more data):
 | expert | 1k | 10k | -3.940 | -0.438 | -3.940 |
 | expert | 10k | 100k | 22.705 | 0.252 | 22.705 |
 | expert | 100k | 1M | 1.712 | 0.002 | 1.712 |
+| simple+medium+expert | 0 | 300k | 3.720 | 0.012 | – |
 
 ## Q2: how much data of each tier reaches the same result?
 
 Offline transitions each tier needs to reach a given AUC, interpolated in log(n) between the sizes you ran (0 = reached without any offline data, – = not reached even with the largest size). The `*_per_expert_transition` columns are the exchange rate: how many transitions of that tier are worth one expert transition.
 
-| target_auc | n_simple | n_medium | n_expert | simple_per_expert_transition | medium_per_expert_transition |
-|---|---|---|---|---|---|
-| 37.8 | 2.73787k | 58.4878k | 94.7457k | 0.0289 | 0.617 |
-| 42.4 | 4.9484k | 96.3794k | – | – | – |
-| 47.0 | 8.94369k | – | – | – | – |
-| 49.8 | 36.782k | – | – | – | – |
+| target_auc | n_simple | n_medium | n_expert | n_simple+medium+expert | simple_per_expert_transition | medium_per_expert_transition | simple+medium+expert_per_expert_transition |
+|---|---|---|---|---|---|---|---|
+| 37.8 | 2.73787k | 58.4878k | 94.7457k | – | 0.0289 | 0.617 | – |
+| 42.4 | 4.9484k | 96.3794k | – | – | – | – | – |
+| 47.0 | 8.94369k | – | – | – | – | – | – |
+| 49.8 | 36.782k | – | – | – | – | – | – |
 
 ## Online steps until a score is first reached
 
@@ -90,6 +93,8 @@ Offline transitions each tier needs to reach a given AUC, interpolated in log(n)
 | simple | 100k | 62.10 | 1.00 | 53333.33 |
 | simple | 1M | 41.40 | 1.00 | 25000.00 |
 | simple | 1M | 62.10 | 1.00 | 55000.00 |
+| simple+medium+expert | 300k | 41.40 | 1.00 | 48333.33 |
+| simple+medium+expert | 300k | 62.10 | 1.00 | 63333.33 |
 
 ![learning curves](learning_curves.png)
 
