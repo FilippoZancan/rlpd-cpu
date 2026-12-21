@@ -55,7 +55,7 @@ Offline transitions each tier needs to reach a given AUC, interpolated in log(n)
 
 | target_auc | n_simple | n_medium | n_expert | simple_per_expert_transition | medium_per_expert_transition |
 |---|---|---|---|---|---|
-| 37.8 | 2.73787k | 58.4878k | 94.7457k | 0.0 | 0.6 |
+| 37.8 | 2.73787k | 58.4878k | 94.7457k | 0.0289 | 0.617 |
 | 42.4 | 4.9484k | 96.3794k | – | – | – |
 | 47.0 | 8.94369k | – | – | – | – |
 | 49.8 | 36.782k | – | – | – | – |

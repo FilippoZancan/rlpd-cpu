@@ -1,0 +1,8 @@
+{
+  "run_name": "minari_halfcheetah_simple_n1000_s2",
+  "wall_time_s": 10060.239552974701,
+  "steps_per_s": 9.940121154513772,
+  "auc_return": 3383.794481550411,
+  "auc_normalized": 29.512046893734453,
+  "final_return": 5809.528811062014
+}

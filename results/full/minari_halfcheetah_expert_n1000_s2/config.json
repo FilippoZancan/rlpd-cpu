@@ -1,0 +1,49 @@
+{
+  "backend": "minari",
+  "env": "halfcheetah",
+  "quality": "expert",
+  "n_offline": 1000,
+  "subset_mode": "transitions",
+  "seed": 2,
+  "data_seed": 2,
+  "max_steps": 100000,
+  "start_steps": 5000,
+  "utd": 2,
+  "batch_size": 256,
+  "offline_ratio": 0.5,
+  "num_qs": 2,
+  "num_min_qs": 2,
+  "hidden": [
+    256,
+    256
+  ],
+  "no_layer_norm": false,
+  "eval_interval": 5000,
+  "eval_episodes": 5,
+  "log_interval": 1000,
+  "results_dir": "results/full",
+  "single_thread": true,
+  "run_name": "minari_halfcheetah_expert_n1000_s2",
+  "agent": {
+    "hidden_dims": [
+      256,
+      256
+    ],
+    "num_qs": 2,
+    "num_min_qs": 2,
+    "critic_layer_norm": true,
+    "actor_lr": 0.0003,
+    "critic_lr": 0.0003,
+    "temp_lr": 0.0003,
+    "discount": 0.99,
+    "tau": 0.005,
+    "init_temperature": 1.0,
+    "target_entropy": null,
+    "backup_entropy": true
+  },
+  "obs_dim": 17,
+  "act_dim": 6,
+  "n_offline_actual": 1000,
+  "dataset_total": 1000000,
+  "dataset_mean_episode_return": 16242.924521080016
+}
