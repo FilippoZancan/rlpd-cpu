@@ -1,0 +1,3 @@
+quality,n_offline,threshold,fraction_of_seeds_reaching,mean_steps_when_reached
+medium,10000,11.519555555555556,1.0,25000.0
+medium,10000,17.279333333333334,1.0,58333.333333333336

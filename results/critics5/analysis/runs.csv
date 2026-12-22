@@ -1,0 +1,4 @@
+run,env,quality,n_offline,seed,finished,last_step,auc,final,dataset_mean_episode_return,score_kind
+minari_halfcheetah_medium_n10000_s0,halfcheetah,medium,10000,0,True,100000,12.99675,36.028,12089.2099609375,normalized
+minari_halfcheetah_medium_n10000_s1,halfcheetah,medium,10000,1,True,100000,10.808225,10.772333333333334,12089.2099609375,normalized
+minari_halfcheetah_medium_n10000_s2,halfcheetah,medium,10000,2,True,100000,13.575325,22.316999999999997,12089.2099609375,normalized

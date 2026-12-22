@@ -1,0 +1,2 @@
+quality,from_n,to_n,delta_auc,delta_auc_per_1k_transitions,delta_auc_per_decade
+medium,0,10000,,,
