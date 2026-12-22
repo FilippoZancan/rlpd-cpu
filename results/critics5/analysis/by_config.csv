@@ -1,2 +1,0 @@
-quality,n_offline,seeds,auc_mean,auc_se,final_mean,final_se,dataset_mean_episode_return,auc_gain_vs_no_data,auc_gain_per_1k_transitions
-medium,10000,3,12.460099999999999,0.8426556274412064,23.03911111111111,7.299617753394969,12089.2099609375,,
