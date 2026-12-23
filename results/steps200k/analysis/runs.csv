@@ -1,0 +1,13 @@
+run,env,quality,n_offline,seed,finished,last_step,auc,final,dataset_mean_episode_return,score_kind
+minari_halfcheetah_expert_n100000_s0,halfcheetah,expert,100000,0,True,200000,54.1465,79.13600000000001,16242.923828125,normalized
+minari_halfcheetah_expert_n100000_s1,halfcheetah,expert,100000,1,True,200000,57.6609125,69.514,16242.923828125,normalized
+minari_halfcheetah_expert_n100000_s2,halfcheetah,expert,100000,2,True,200000,57.0913875,102.32333333333334,16242.923828125,normalized
+minari_halfcheetah_medium_n100000_s0,halfcheetah,medium,100000,0,True,200000,60.4704,77.884,12089.2099609375,normalized
+minari_halfcheetah_medium_n100000_s1,halfcheetah,medium,100000,1,True,200000,62.80475,91.87766666666666,12089.2099609375,normalized
+minari_halfcheetah_medium_n100000_s2,halfcheetah,medium,100000,2,True,200000,67.339475,92.51333333333332,12089.2099609375,normalized
+minari_halfcheetah_none_n0_s0,halfcheetah,none,0,0,True,200000,45.6584375,61.61866666666666,,normalized
+minari_halfcheetah_none_n0_s1,halfcheetah,none,0,1,True,200000,46.350975,63.58833333333334,,normalized
+minari_halfcheetah_none_n0_s2,halfcheetah,none,0,2,True,200000,39.9493125,53.78666666666667,,normalized
+minari_halfcheetah_simple_n100000_s0,halfcheetah,simple,100000,0,True,200000,61.1063625,75.22033333333333,6926.75439453125,normalized
+minari_halfcheetah_simple_n100000_s1,halfcheetah,simple,100000,1,True,200000,60.99485,72.36233333333332,6926.75439453125,normalized
+minari_halfcheetah_simple_n100000_s2,halfcheetah,simple,100000,2,True,200000,62.04245,74.60233333333333,6926.75439453125,normalized
