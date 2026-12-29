@@ -139,3 +139,46 @@ def test_mixed_tiers_split_equally(monkeypatch):
     assert sorted(np.unique(trans["rewards"]).tolist()) == [1, 2, 3]
     full, info = D.load_subset("minari", "halfcheetah", "simple+expert", None)
     assert info["n_offline_actual"] == 6000
+
+
+def test_compare_shares(tmp_path):
+    """Three folders, one per share: datasets are matched, the planted winner is found."""
+    steps = np.arange(0, 100001, 5000)
+    level = {("simple", 0.3): 50, ("simple", 0.5): 60, ("simple", 0.7): 70,
+             ("medium", 0.3): 40, ("medium", 0.5): 30, ("medium", 0.7): 20}
+    for share in (0.3, 0.5, 0.7):
+        tiers = [("simple", 10000), ("medium", 10000)]
+        if share == 0.5:  # the full grid also holds the baseline and sizes no other folder has
+            tiers += [("none", 0), ("medium", 1000)]
+        for q, n in tiers:
+            for seed in range(3):
+                name = f"x_halfcheetah_{q}_n{n}_s{seed}"
+                d = tmp_path / f"share{share}" / name
+                d.mkdir(parents=True)
+                v = level.get((q, share), 25) + seed
+                with open(d / "eval.csv", "w") as f:
+                    f.write("step,return_mean,return_std,normalized\n")
+                    f.writelines(f"{s},{v * 100},0,{v}\n" for s in steps)
+                json.dump({"run_name": name, "env": "halfcheetah", "quality": q, "n_offline": n, "seed": seed,
+                           "offline_ratio": share, "max_steps": 100000, "utd": 2, "num_qs": 2},
+                          open(d / "config.json", "w"))
+                json.dump({}, open(d / "final.json", "w"))
+    out = tmp_path / "out"
+    cmd = [sys.executable, os.path.join(ROOT, "scripts", "compare_shares.py"),
+           *(str(tmp_path / f"share{s}") for s in (0.3, 0.5, 0.7)), "--out", str(out)]
+    subprocess.check_call(cmd)
+    import pandas as pd
+    df = pd.read_csv(out / "shares.csv")
+    assert len(df) == 6 and set(df["n_offline"]) == {10000}  # medium-1k has no other share
+    best = df.loc[df.groupby("quality")["auc_mean"].idxmax()].set_index("quality")["offline_share"]
+    assert best["simple"] == 0.7 and best["medium"] == 0.3
+    row = df[(df["quality"] == "simple") & (df["offline_share"] == 0.7)].iloc[0]
+    assert row["auc_diff_vs_50"] == pytest.approx(10) and row["seeds_better_than_50"] == 3
+    for f in ("summary.md", "shares.png", "learning_curves.png"):
+        assert (out / f).exists(), f
+
+    # Runs with other settings must not be mixed in.
+    p = tmp_path / "share0.7" / "x_halfcheetah_simple_n10000_s0" / "config.json"
+    cfg = json.load(open(p))
+    json.dump({**cfg, "max_steps": 200000}, open(p, "w"))
+    assert subprocess.call(cmd) != 0

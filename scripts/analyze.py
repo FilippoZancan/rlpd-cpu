@@ -69,6 +69,8 @@ def load_runs(results_dir, include_unfinished=False):
             "auc": auc(ev["step"], score), "final": float(score.iloc[-3:].mean()),
             "dataset_mean_episode_return": cfg.get("dataset_mean_episode_return", np.nan),
             "score_kind": "normalized" if use_norm else "return",
+            "offline_ratio": cfg.get("offline_ratio", 0.5), "max_steps": cfg.get("max_steps"),
+            "utd": cfg.get("utd"), "num_qs": cfg.get("num_qs"),
         })
         curves[cfg["run_name"]] = (ev["step"].to_numpy(), score.to_numpy())
     return pd.DataFrame(rows), curves

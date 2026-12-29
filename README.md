@@ -88,6 +88,12 @@ python scripts/sweep.py --subset_mode episodes         # subsets of whole episod
 # a mix of tiers: n_offline is the total, split equally (here 100k simple + 100k medium + 100k expert)
 python scripts/sweep.py --qualities simple+medium+expert --sizes 300000 --launch local --results_dir results/full
 
+# another offline share per batch (default 0.5). Run names don't include the share, so give each
+# share its own folder, then compare them with the 50% runs you already have
+python scripts/sweep.py --qualities simple medium --sizes 10000 100000 --offline_ratio 0.3 --launch local --results_dir results/share30
+python scripts/sweep.py --qualities simple medium --sizes 10000 100000 --offline_ratio 0.7 --launch local --results_dir results/share70
+python scripts/compare_shares.py results/share30 results/full results/share70
+
 # a single run
 python scripts/train.py --quality expert --n_offline 10000 --seed 0 --max_steps 100000
 ```
@@ -128,6 +134,7 @@ scripts/
   train.py      one run
   sweep.py      the grid, in parallel, resumable
   analyze.py    tables, plots, summary.md
+  compare_shares.py  compares offline shares (--offline_ratio) across results folders
 tests/          unit tests + an end-to-end check of the analysis on a fake sweep
 ```
 
