@@ -1,0 +1,129 @@
+C:\Users\filoz\miniconda3\envs\rlpd-cpu\Lib\site-packages\minari\dataset\minari_dataset.py:204: UserWarning: Installed mujoco version 4.2.0 does not meet the requirement ==3.2.3.
+We recommend to install the required version with `pip install "mujoco==3.2.3"`
+  warnings.warn(
+WARNING: compiler attribute 'settotalmass' is deprecated and will be removed in a future release: scale the masses and densities in the model, or call mj_setTotalmass and mj_setConst on the compiled model
+
+WARNING: compiler attribute 'settotalmass' is deprecated and will be removed in a future release: scale the masses and densities in the model, or call mj_setTotalmass and mj_setConst on the compiled model
+
+[minari_halfcheetah_simple_n100000_s0] offline={'tiers': [{'tier': 'simple', 'n': 100000, 'dataset_total': 1000000, 'dataset_mean_episode_return': 6926.75439453125}], 'n_offline_actual': 100000, 'dataset_total': 1000000, 'dataset_mean_episode_return': 6926.75439453125}
+[minari_halfcheetah_simple_n100000_s0] step 1000/100000 465 steps/s 
+[minari_halfcheetah_simple_n100000_s0] step 2000/100000 858 steps/s 
+[minari_halfcheetah_simple_n100000_s0] step 3000/100000 1194 steps/s 
+[minari_halfcheetah_simple_n100000_s0] step 4000/100000 1482 steps/s 
+[minari_halfcheetah_simple_n100000_s0] step 5000/100000 571 steps/s actor_loss=-4.54 critic_loss=43.2 entropy=4.04 q=0.112 temperature=1
+[minari_halfcheetah_simple_n100000_s0] eval step 5000: return 0.0 (normalized 2.3)
+[minari_halfcheetah_simple_n100000_s0] step 6000/100000 108 steps/s actor_loss=-54.6 critic_loss=1.42 entropy=4 q=51.5 temperature=0.755
+[minari_halfcheetah_simple_n100000_s0] step 7000/100000 67 steps/s actor_loss=-92.1 critic_loss=3.11 entropy=3.38 q=89.4 temperature=0.588
+[minari_halfcheetah_simple_n100000_s0] step 8000/100000 52 steps/s actor_loss=-128 critic_loss=12.4 entropy=2.05 q=125 temperature=0.477
+[minari_halfcheetah_simple_n100000_s0] step 9000/100000 46 steps/s actor_loss=-167 critic_loss=21.6 entropy=1.28 q=162 temperature=0.394
+[minari_halfcheetah_simple_n100000_s0] step 10000/100000 42 steps/s actor_loss=-201 critic_loss=25.7 entropy=-0.177 q=197 temperature=0.329
+[minari_halfcheetah_simple_n100000_s0] eval step 10000: return 1504.0 (normalized 14.4)
+[minari_halfcheetah_simple_n100000_s0] step 11000/100000 39 steps/s actor_loss=-233 critic_loss=24.4 entropy=-0.912 q=231 temperature=0.286
+[minari_halfcheetah_simple_n100000_s0] step 12000/100000 36 steps/s actor_loss=-262 critic_loss=21.6 entropy=-1.96 q=260 temperature=0.249
+[minari_halfcheetah_simple_n100000_s0] step 13000/100000 35 steps/s actor_loss=-280 critic_loss=25.2 entropy=-2.1 q=280 temperature=0.219
+[minari_halfcheetah_simple_n100000_s0] step 14000/100000 33 steps/s actor_loss=-299 critic_loss=42.5 entropy=-1.99 q=297 temperature=0.201
+[minari_halfcheetah_simple_n100000_s0] step 15000/100000 32 steps/s actor_loss=-310 critic_loss=34 entropy=-3.26 q=308 temperature=0.196
+[minari_halfcheetah_simple_n100000_s0] eval step 15000: return 2600.1 (normalized 23.2)
+[minari_halfcheetah_simple_n100000_s0] step 16000/100000 30 steps/s actor_loss=-320 critic_loss=33.4 entropy=-2.66 q=318 temperature=0.194
+[minari_halfcheetah_simple_n100000_s0] step 17000/100000 29 steps/s actor_loss=-333 critic_loss=34 entropy=-3.4 q=329 temperature=0.199
+[minari_halfcheetah_simple_n100000_s0] step 18000/100000 28 steps/s actor_loss=-346 critic_loss=28.1 entropy=-2.87 q=342 temperature=0.208
+[minari_halfcheetah_simple_n100000_s0] step 19000/100000 28 steps/s actor_loss=-359 critic_loss=31.3 entropy=-3.3 q=353 temperature=0.229
+[minari_halfcheetah_simple_n100000_s0] step 20000/100000 27 steps/s actor_loss=-370 critic_loss=41.2 entropy=-3.12 q=369 temperature=0.24
+[minari_halfcheetah_simple_n100000_s0] eval step 20000: return 3341.1 (normalized 29.2)
+[minari_halfcheetah_simple_n100000_s0] step 21000/100000 27 steps/s actor_loss=-378 critic_loss=45.7 entropy=-2.96 q=370 temperature=0.253
+[minari_halfcheetah_simple_n100000_s0] step 22000/100000 27 steps/s actor_loss=-374 critic_loss=52.6 entropy=-3.16 q=374 temperature=0.263
+[minari_halfcheetah_simple_n100000_s0] step 23000/100000 26 steps/s actor_loss=-385 critic_loss=61.1 entropy=-3.16 q=381 temperature=0.289
+[minari_halfcheetah_simple_n100000_s0] step 24000/100000 26 steps/s actor_loss=-391 critic_loss=57.2 entropy=-2.91 q=387 temperature=0.306
+[minari_halfcheetah_simple_n100000_s0] step 25000/100000 26 steps/s actor_loss=-387 critic_loss=80.8 entropy=-2.44 q=388 temperature=0.333
+[minari_halfcheetah_simple_n100000_s0] eval step 25000: return 5460.9 (normalized 46.2)
+[minari_halfcheetah_simple_n100000_s0] step 26000/100000 26 steps/s actor_loss=-393 critic_loss=66.6 entropy=-3.16 q=394 temperature=0.371
+[minari_halfcheetah_simple_n100000_s0] step 27000/100000 25 steps/s actor_loss=-399 critic_loss=66.4 entropy=-2.79 q=397 temperature=0.398
+[minari_halfcheetah_simple_n100000_s0] step 28000/100000 25 steps/s actor_loss=-405 critic_loss=66.8 entropy=-3.44 q=403 temperature=0.423
+[minari_halfcheetah_simple_n100000_s0] step 29000/100000 25 steps/s actor_loss=-402 critic_loss=54.5 entropy=-2.73 q=402 temperature=0.439
+[minari_halfcheetah_simple_n100000_s0] step 30000/100000 24 steps/s actor_loss=-398 critic_loss=58.2 entropy=-3.07 q=394 temperature=0.467
+[minari_halfcheetah_simple_n100000_s0] eval step 30000: return 6093.1 (normalized 51.3)
+[minari_halfcheetah_simple_n100000_s0] step 31000/100000 24 steps/s actor_loss=-391 critic_loss=71 entropy=-2.92 q=397 temperature=0.475
+[minari_halfcheetah_simple_n100000_s0] step 32000/100000 24 steps/s actor_loss=-399 critic_loss=49.2 entropy=-3.07 q=396 temperature=0.494
+[minari_halfcheetah_simple_n100000_s0] step 33000/100000 24 steps/s actor_loss=-389 critic_loss=67.4 entropy=-3.22 q=390 temperature=0.507
+[minari_halfcheetah_simple_n100000_s0] step 34000/100000 24 steps/s actor_loss=-401 critic_loss=41.5 entropy=-3.07 q=399 temperature=0.502
+[minari_halfcheetah_simple_n100000_s0] step 35000/100000 24 steps/s actor_loss=-401 critic_loss=67 entropy=-3.47 q=391 temperature=0.497
+[minari_halfcheetah_simple_n100000_s0] eval step 35000: return 6557.1 (normalized 55.1)
+[minari_halfcheetah_simple_n100000_s0] step 36000/100000 24 steps/s actor_loss=-384 critic_loss=52.6 entropy=-3.14 q=391 temperature=0.494
+[minari_halfcheetah_simple_n100000_s0] step 37000/100000 24 steps/s actor_loss=-401 critic_loss=34.5 entropy=-3.37 q=399 temperature=0.489
+[minari_halfcheetah_simple_n100000_s0] step 38000/100000 24 steps/s actor_loss=-390 critic_loss=28.3 entropy=-3.71 q=387 temperature=0.473
+[minari_halfcheetah_simple_n100000_s0] step 39000/100000 23 steps/s actor_loss=-392 critic_loss=23 entropy=-3.18 q=388 temperature=0.466
+[minari_halfcheetah_simple_n100000_s0] step 40000/100000 23 steps/s actor_loss=-395 critic_loss=21.1 entropy=-3.15 q=396 temperature=0.446
+[minari_halfcheetah_simple_n100000_s0] eval step 40000: return 6848.1 (normalized 57.4)
+[minari_halfcheetah_simple_n100000_s0] step 41000/100000 23 steps/s actor_loss=-379 critic_loss=21.3 entropy=-2.56 q=386 temperature=0.435
+[minari_halfcheetah_simple_n100000_s0] step 42000/100000 23 steps/s actor_loss=-384 critic_loss=19.5 entropy=-2.57 q=385 temperature=0.424
+[minari_halfcheetah_simple_n100000_s0] step 43000/100000 23 steps/s actor_loss=-391 critic_loss=16.9 entropy=-2.99 q=386 temperature=0.412
+[minari_halfcheetah_simple_n100000_s0] step 44000/100000 23 steps/s actor_loss=-401 critic_loss=13.6 entropy=-2.89 q=398 temperature=0.4
+[minari_halfcheetah_simple_n100000_s0] step 45000/100000 23 steps/s actor_loss=-392 critic_loss=16.7 entropy=-3.27 q=393 temperature=0.387
+[minari_halfcheetah_simple_n100000_s0] eval step 45000: return 7317.3 (normalized 61.2)
+[minari_halfcheetah_simple_n100000_s0] step 46000/100000 23 steps/s actor_loss=-387 critic_loss=17.2 entropy=-2.88 q=394 temperature=0.381
+[minari_halfcheetah_simple_n100000_s0] step 47000/100000 23 steps/s actor_loss=-406 critic_loss=13.8 entropy=-3.01 q=411 temperature=0.371
+[minari_halfcheetah_simple_n100000_s0] step 48000/100000 23 steps/s actor_loss=-409 critic_loss=11.6 entropy=-3.26 q=396 temperature=0.368
+[minari_halfcheetah_simple_n100000_s0] step 49000/100000 23 steps/s actor_loss=-415 critic_loss=10.9 entropy=-3.08 q=408 temperature=0.365
+[minari_halfcheetah_simple_n100000_s0] step 50000/100000 23 steps/s actor_loss=-419 critic_loss=9.89 entropy=-3 q=415 temperature=0.359
+[minari_halfcheetah_simple_n100000_s0] eval step 50000: return 7428.5 (normalized 62.1)
+[minari_halfcheetah_simple_n100000_s0] step 51000/100000 23 steps/s actor_loss=-420 critic_loss=13.3 entropy=-2.97 q=419 temperature=0.356
+[minari_halfcheetah_simple_n100000_s0] step 52000/100000 23 steps/s actor_loss=-432 critic_loss=15.4 entropy=-2.82 q=428 temperature=0.36
+[minari_halfcheetah_simple_n100000_s0] step 53000/100000 23 steps/s actor_loss=-433 critic_loss=12.9 entropy=-3.22 q=437 temperature=0.363
+[minari_halfcheetah_simple_n100000_s0] step 54000/100000 23 steps/s actor_loss=-433 critic_loss=9.12 entropy=-3.09 q=431 temperature=0.362
+[minari_halfcheetah_simple_n100000_s0] step 55000/100000 23 steps/s actor_loss=-448 critic_loss=11.2 entropy=-3.17 q=440 temperature=0.361
+[minari_halfcheetah_simple_n100000_s0] eval step 55000: return 7868.9 (normalized 65.6)
+[minari_halfcheetah_simple_n100000_s0] step 56000/100000 23 steps/s actor_loss=-441 critic_loss=10.1 entropy=-2.86 q=444 temperature=0.361
+[minari_halfcheetah_simple_n100000_s0] step 57000/100000 23 steps/s actor_loss=-448 critic_loss=9.3 entropy=-3.11 q=450 temperature=0.362
+[minari_halfcheetah_simple_n100000_s0] step 58000/100000 23 steps/s actor_loss=-466 critic_loss=9.23 entropy=-3.33 q=458 temperature=0.361
+[minari_halfcheetah_simple_n100000_s0] step 59000/100000 23 steps/s actor_loss=-452 critic_loss=10.7 entropy=-2.89 q=458 temperature=0.362
+[minari_halfcheetah_simple_n100000_s0] step 60000/100000 23 steps/s actor_loss=-467 critic_loss=9.93 entropy=-3.18 q=467 temperature=0.361
+[minari_halfcheetah_simple_n100000_s0] eval step 60000: return 7923.8 (normalized 66.1)
+[minari_halfcheetah_simple_n100000_s0] step 61000/100000 22 steps/s actor_loss=-466 critic_loss=9.12 entropy=-3.28 q=465 temperature=0.365
+[minari_halfcheetah_simple_n100000_s0] step 62000/100000 22 steps/s actor_loss=-472 critic_loss=10.1 entropy=-3.13 q=471 temperature=0.365
+[minari_halfcheetah_simple_n100000_s0] step 63000/100000 22 steps/s actor_loss=-482 critic_loss=8.71 entropy=-2.64 q=483 temperature=0.364
+[minari_halfcheetah_simple_n100000_s0] step 64000/100000 22 steps/s actor_loss=-474 critic_loss=11 entropy=-2.87 q=478 temperature=0.366
+[minari_halfcheetah_simple_n100000_s0] step 65000/100000 22 steps/s actor_loss=-486 critic_loss=9.96 entropy=-3.02 q=483 temperature=0.369
+[minari_halfcheetah_simple_n100000_s0] eval step 65000: return 7663.2 (normalized 64.0)
+[minari_halfcheetah_simple_n100000_s0] step 66000/100000 22 steps/s actor_loss=-492 critic_loss=11.3 entropy=-2.9 q=493 temperature=0.378
+[minari_halfcheetah_simple_n100000_s0] step 67000/100000 22 steps/s actor_loss=-497 critic_loss=11 entropy=-3.07 q=500 temperature=0.373
+[minari_halfcheetah_simple_n100000_s0] step 68000/100000 22 steps/s actor_loss=-492 critic_loss=11.2 entropy=-3.34 q=492 temperature=0.372
+[minari_halfcheetah_simple_n100000_s0] step 69000/100000 22 steps/s actor_loss=-505 critic_loss=11.5 entropy=-3.01 q=501 temperature=0.374
+[minari_halfcheetah_simple_n100000_s0] step 70000/100000 22 steps/s actor_loss=-515 critic_loss=9.91 entropy=-2.85 q=507 temperature=0.373
+[minari_halfcheetah_simple_n100000_s0] eval step 70000: return 8144.5 (normalized 67.9)
+[minari_halfcheetah_simple_n100000_s0] step 71000/100000 22 steps/s actor_loss=-506 critic_loss=11.6 entropy=-2.85 q=508 temperature=0.371
+[minari_halfcheetah_simple_n100000_s0] step 72000/100000 22 steps/s actor_loss=-511 critic_loss=9.77 entropy=-2.96 q=511 temperature=0.378
+[minari_halfcheetah_simple_n100000_s0] step 73000/100000 22 steps/s actor_loss=-511 critic_loss=10 entropy=-2.82 q=512 temperature=0.384
+[minari_halfcheetah_simple_n100000_s0] step 74000/100000 22 steps/s actor_loss=-516 critic_loss=12.3 entropy=-3.47 q=519 temperature=0.377
+[minari_halfcheetah_simple_n100000_s0] step 75000/100000 22 steps/s actor_loss=-538 critic_loss=8.92 entropy=-3.31 q=533 temperature=0.38
+[minari_halfcheetah_simple_n100000_s0] eval step 75000: return 8025.0 (normalized 66.9)
+[minari_halfcheetah_simple_n100000_s0] step 76000/100000 22 steps/s actor_loss=-530 critic_loss=9.82 entropy=-2.8 q=532 temperature=0.382
+[minari_halfcheetah_simple_n100000_s0] step 77000/100000 22 steps/s actor_loss=-528 critic_loss=20.6 entropy=-2.69 q=527 temperature=0.385
+[minari_halfcheetah_simple_n100000_s0] step 78000/100000 22 steps/s actor_loss=-534 critic_loss=9.88 entropy=-3.09 q=535 temperature=0.39
+[minari_halfcheetah_simple_n100000_s0] step 79000/100000 22 steps/s actor_loss=-544 critic_loss=9.25 entropy=-2.84 q=540 temperature=0.387
+[minari_halfcheetah_simple_n100000_s0] step 80000/100000 22 steps/s actor_loss=-539 critic_loss=8.99 entropy=-3.05 q=537 temperature=0.391
+[minari_halfcheetah_simple_n100000_s0] eval step 80000: return 7715.7 (normalized 64.4)
+[minari_halfcheetah_simple_n100000_s0] step 81000/100000 22 steps/s actor_loss=-546 critic_loss=9.99 entropy=-2.8 q=545 temperature=0.388
+[minari_halfcheetah_simple_n100000_s0] step 82000/100000 22 steps/s actor_loss=-541 critic_loss=13 entropy=-2.79 q=544 temperature=0.39
+[minari_halfcheetah_simple_n100000_s0] step 83000/100000 22 steps/s actor_loss=-559 critic_loss=9.58 entropy=-2.86 q=551 temperature=0.392
+[minari_halfcheetah_simple_n100000_s0] step 84000/100000 22 steps/s actor_loss=-550 critic_loss=10.6 entropy=-2.84 q=541 temperature=0.392
+[minari_halfcheetah_simple_n100000_s0] step 85000/100000 22 steps/s actor_loss=-554 critic_loss=8.09 entropy=-2.92 q=555 temperature=0.388
+[minari_halfcheetah_simple_n100000_s0] eval step 85000: return 7932.8 (normalized 66.2)
+[minari_halfcheetah_simple_n100000_s0] step 86000/100000 22 steps/s actor_loss=-555 critic_loss=8.71 entropy=-3.28 q=559 temperature=0.396
+[minari_halfcheetah_simple_n100000_s0] step 87000/100000 22 steps/s actor_loss=-548 critic_loss=9.12 entropy=-2.71 q=548 temperature=0.391
+[minari_halfcheetah_simple_n100000_s0] step 88000/100000 22 steps/s actor_loss=-552 critic_loss=8.72 entropy=-2.76 q=555 temperature=0.391
+[minari_halfcheetah_simple_n100000_s0] step 89000/100000 22 steps/s actor_loss=-563 critic_loss=8.66 entropy=-2.95 q=561 temperature=0.391
+[minari_halfcheetah_simple_n100000_s0] step 90000/100000 22 steps/s actor_loss=-564 critic_loss=8.22 entropy=-2.94 q=561 temperature=0.391
+[minari_halfcheetah_simple_n100000_s0] eval step 90000: return 7712.6 (normalized 64.4)
+[minari_halfcheetah_simple_n100000_s0] step 91000/100000 22 steps/s actor_loss=-569 critic_loss=10.9 entropy=-3.33 q=565 temperature=0.385
+[minari_halfcheetah_simple_n100000_s0] step 92000/100000 22 steps/s actor_loss=-562 critic_loss=14.7 entropy=-2.97 q=569 temperature=0.389
+[minari_halfcheetah_simple_n100000_s0] step 93000/100000 22 steps/s actor_loss=-576 critic_loss=9.45 entropy=-3.3 q=572 temperature=0.387
+[minari_halfcheetah_simple_n100000_s0] step 94000/100000 22 steps/s actor_loss=-575 critic_loss=7.79 entropy=-2.81 q=574 temperature=0.387
+[minari_halfcheetah_simple_n100000_s0] step 95000/100000 22 steps/s actor_loss=-582 critic_loss=8.8 entropy=-2.88 q=578 temperature=0.388
+[minari_halfcheetah_simple_n100000_s0] eval step 95000: return 8200.9 (normalized 68.3)
+[minari_halfcheetah_simple_n100000_s0] step 96000/100000 22 steps/s actor_loss=-579 critic_loss=8.86 entropy=-3.11 q=580 temperature=0.388
+[minari_halfcheetah_simple_n100000_s0] step 97000/100000 22 steps/s actor_loss=-571 critic_loss=8.72 entropy=-2.67 q=574 temperature=0.389
+[minari_halfcheetah_simple_n100000_s0] step 98000/100000 22 steps/s actor_loss=-577 critic_loss=9.01 entropy=-3.19 q=581 temperature=0.388
+[minari_halfcheetah_simple_n100000_s0] step 99000/100000 22 steps/s actor_loss=-596 critic_loss=9.82 entropy=-2.99 q=590 temperature=0.387
+[minari_halfcheetah_simple_n100000_s0] step 100000/100000 22 steps/s actor_loss=-582 critic_loss=15.6 entropy=-3.31 q=583 temperature=0.394
+[minari_halfcheetah_simple_n100000_s0] eval step 100000: return 8141.6 (normalized 67.8)
+[minari_halfcheetah_simple_n100000_s0] done: {'run_name': 'minari_halfcheetah_simple_n100000_s0', 'wall_time_s': 4536.379163265228, 'steps_per_s': 22.044012724902224, 'auc_return': 6120.419808896375, 'auc_normalized': 51.55462346637972, 'final_return': 8018.354749693809}
