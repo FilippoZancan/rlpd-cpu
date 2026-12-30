@@ -1,11 +1,12 @@
 # How much of each batch should be offline data?
 
-36 runs, 100,000 online steps each, in normalized score. **AUC** is the score averaged over the run, **final** the mean of the last 3 evaluations, ± is one standard error.
+39 runs, 100,000 online steps each, in normalized score. **AUC** is the score averaged over the run, **final** the mean of the last 3 evaluations, ± is one standard error.
 
 ![shares](shares.png)
 
 | quality | n_offline | offline_share | seeds | auc_mean | auc_se | final_mean | final_se | auc_diff_vs_50 | auc_diff_se | final_diff_vs_50 | final_diff_se | seeds_better_than_50 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
+| medium | 10k | 10% | 3 | 23.9 | 3.0 | 50.2 | 8.8 | 11.4 | 3.6 | 28.8 | 8.2 | 3 |
 | medium | 10k | 30% | 3 | 16.7 | 1.9 | 31.5 | 6.3 | 4.3 | 3.6 | 10.1 | 10.5 | 2 |
 | medium | 10k | 50% | 3 | 12.5 | 2.0 | 21.4 | 5.4 | – | – | – | – | – |
 | medium | 10k | 70% | 3 | 9.9 | 0.2 | 14.4 | 0.4 | -2.6 | 1.9 | -7.0 | 5.3 | 1 |
